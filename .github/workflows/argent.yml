@@ -1,0 +1,22 @@
+name: Argent trial
+on:
+  workflow_dispatch:
+    inputs: {}
+permissions:
+  contents: write
+
+jobs:
+  trial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run argent trial
+        run: python3 argent.py
+      - name: Show account
+        run: cat argent_account.json
+      - name: Upload account artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: argent-account
+          path: argent_account.json
